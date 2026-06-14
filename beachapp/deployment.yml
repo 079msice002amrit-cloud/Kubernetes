@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: beachapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: beachapp
+  template:
+    metadata:
+      labels:
+        app: beachapp
+    spec:
+      containers: 
+        - name: beachapp
+          image: amritjhamsice/beachapp:main
+          ports:
+            - containerPort: 80

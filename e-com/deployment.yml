@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ecom-webapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ecom-webapp
+  template:
+    metadata:
+      labels:
+        app: ecom-webapp
+    spec:
+      containers: 
+        - name: ecom-web-app
+          image: amritjhamsice/ecomapp:main
+          ports:
+            - containerPort: 80
